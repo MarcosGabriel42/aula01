@@ -20,7 +20,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
-
+import androidx.compose.runtime.*
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,6 +49,18 @@ class MainActivity : ComponentActivity() {
 
                 composable("login") {
                     TelaLogin(navController)
+                }
+
+                composable("myapplication") {
+                    TelaMyApplication(navController)
+                }
+
+                composable("jogo") {
+                    TelaJogo(navController)
+                }
+
+                composable("boaviagem") {
+                    TelaBoaViagem(navController)
                 }
 
             }
@@ -365,5 +377,340 @@ fun TelaLogin(navController: NavHostController) {
             Text("I've forgotten my password?")
         }
 
+        Spacer(modifier = Modifier.weight(1f))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+
+            Button(onClick = { navController.popBackStack() }) {
+                Text("Anterior")
+            }
+
+            Button(onClick = { navController.navigate("myapplication") }) {
+                Text("Próxima")
+            }
+
+        }
+
     }
+}
+
+@Composable
+fun TelaMyApplication(navController: NavHostController) {
+
+    var rating by remember { mutableStateOf(0) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(30.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+
+        Text(
+            text = "My Application",
+            style = MaterialTheme.typography.headlineMedium
+        )
+
+        Spacer(modifier = Modifier.height(30.dp))
+
+        Text(
+            text = "21:12",
+            style = MaterialTheme.typography.headlineLarge
+        )
+
+        Spacer(modifier = Modifier.height(30.dp))
+
+        OutlinedTextField(
+            value = "",
+            onValueChange = {},
+            label = { Text("First name") },
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(modifier = Modifier.height(15.dp))
+
+        OutlinedTextField(
+            value = "",
+            onValueChange = {},
+            label = { Text("Last name") },
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(modifier = Modifier.height(30.dp))
+
+        Text("Rate this application")
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Row {
+
+            for (i in 1..5) {
+
+                IconButton(onClick = { rating = i }) {
+
+                    Icon(
+                        imageVector = if (i <= rating)
+                            Icons.Default.Star
+                        else
+                            Icons.Default.StarBorder,
+                        contentDescription = "Star"
+                    )
+
+                }
+
+            }
+
+        }
+
+        Spacer(modifier = Modifier.height(30.dp))
+
+        Button(
+            onClick = {},
+            modifier = Modifier.fillMaxWidth()
+        ) {
+
+            Text("Enviar")
+
+        }
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+
+            Button(onClick = { navController.popBackStack() }) {
+                Text("Anterior")
+            }
+
+            Button(onClick = { navController.navigate("jogo") }) {
+                Text("Próxima")
+            }
+
+        }
+
+    }
+
+}
+
+@Composable
+fun TelaJogo(navController: NavHostController) {
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(20.dp)
+    ) {
+
+        Card(
+            modifier = Modifier.fillMaxWidth()
+        ) {
+
+            Row(
+                modifier = Modifier.padding(16.dp)
+            ) {
+
+                Image(
+                    painter = painterResource(id = R.drawable.capa),
+                    contentDescription = "Capa",
+                    modifier = Modifier.size(100.dp)
+                )
+
+                Spacer(modifier = Modifier.width(16.dp))
+
+                Column {
+
+                    Text(
+                        text = "Tony Hawk Underground 2",
+                        style = MaterialTheme.typography.titleLarge
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Text("Neversoft")
+
+                    Text("June 18, 2004")
+
+                }
+
+            }
+
+        }
+
+        Spacer(modifier = Modifier.height(25.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+
+            IconButton(onClick = {}) {
+
+                Icon(
+                    imageVector = Icons.Default.Star,
+                    contentDescription = "Rating",
+                    modifier = Modifier.size(40.dp)
+                )
+
+            }
+
+            IconButton(onClick = {}) {
+
+                Icon(
+                    imageVector = Icons.Default.Search,
+                    contentDescription = "Search",
+                    modifier = Modifier.size(40.dp)
+                )
+
+            }
+
+            IconButton(onClick = {}) {
+
+                Icon(
+                    imageVector = Icons.Default.ShoppingCart,
+                    contentDescription = "Buy",
+                    modifier = Modifier.size(40.dp)
+                )
+
+            }
+
+        }
+
+        Spacer(modifier = Modifier.height(25.dp))
+
+        Text(
+            text =
+                "Tony Hawk's Underground 2 é um jogo de skate lançado em 2004 onde o jogador participa de uma competição mundial entre equipes lideradas por Tony Hawk e Bam Margera. O jogo mistura desafios de skate com um estilo irreverente e missões criativas em diversas cidades do mundo.",
+            style = MaterialTheme.typography.bodyMedium
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        TextButton(onClick = {}) {
+
+            Text("READ MORE")
+
+        }
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+
+            Button(onClick = { navController.popBackStack() }) {
+                Text("Anterior")
+            }
+
+            Button(onClick = { navController.navigate("boaviagem") }) {
+                Text("Próxima")
+            }
+
+        }
+
+    }
+}
+
+@Composable
+fun TelaBoaViagem(navController: NavHostController) {
+
+    Column(
+        modifier = Modifier.fillMaxSize()
+    ) {
+
+        Row(modifier = Modifier.weight(1f)) {
+
+            MenuItem(
+                "Novo Gasto",
+                Icons.Default.AttachMoney,
+                Modifier.weight(1f)
+            )
+
+            MenuItem(
+                "Nova Viagem",
+                Icons.Default.FlightTakeoff,
+                Modifier.weight(1f)
+            )
+
+        }
+
+        Row(modifier = Modifier.weight(1f)) {
+
+            MenuItem(
+                "Minhas Viagens",
+                Icons.Default.Map,
+                Modifier.weight(1f)
+            )
+
+            MenuItem(
+                "Configurações",
+                Icons.Default.Settings,
+                Modifier.weight(1f)
+            )
+
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(10.dp),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+
+            Button(onClick = { navController.popBackStack() }) {
+                Text("Anterior")
+            }
+
+            Button(onClick = { }) {
+                Text("Próxima")
+            }
+
+        }
+
+    }
+}
+
+@Composable
+fun MenuItem(
+    titulo: String,
+    icon: ImageVector,
+    modifier: Modifier = Modifier
+) {
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(2.dp)
+            .background(Color(0xFF2E7D32)),
+        contentAlignment = Alignment.Center
+    ) {
+
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+
+            Icon(
+                imageVector = icon,
+                contentDescription = titulo,
+                tint = Color.White,
+                modifier = Modifier.size(60.dp)
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Text(
+                text = titulo,
+                color = Color.White,
+                style = MaterialTheme.typography.titleMedium
+            )
+
+        }
+
+    }
+
 }
